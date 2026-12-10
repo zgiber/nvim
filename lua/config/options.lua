@@ -52,6 +52,18 @@
 local opt = vim.opt
 opt.guifont = "JetBrainsMono Nerd Font:h12"
 
+if vim.g.neovide then
+  -- Disable cursor animation (instant cursor, no trail/particles)
+  vim.g.neovide_cursor_animation_length = 0
+  vim.g.neovide_cursor_trail_size = 0
+  vim.g.neovide_cursor_vfx_mode = ""
+
+  -- Name the window after the working directory it was launched in.
+  -- Neovide uses Neovim's window title, so titlestring drives the OS window name.
+  vim.o.title = true
+  vim.o.titlestring = "%{fnamemodify(getcwd(), ':t')}"
+end
+
 --
 -- opt.autowrite = true -- Enable auto write
 -- -- only set clipboard if not in ssh, to make sure the OSC 52

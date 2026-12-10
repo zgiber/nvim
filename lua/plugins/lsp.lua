@@ -53,6 +53,22 @@ return {
         starpls = {
           filetypes = { "starlark", "bzl" },
         },
+        templ = {},
+
+        -- templ's LSP only proxies gopls, so HTML/Tailwind smarts have to come
+        -- from their own servers attached to the templ filetype.
+        html = {
+          filetypes = { "html", "templ" },
+          init_options = {
+            -- templ fmt owns formatting; html's would mangle the Go blocks.
+            provideFormatter = false,
+            embeddedLanguages = { css = true, javascript = true },
+            configurationSection = { "html", "css", "javascript" },
+          },
+        },
+        -- lspconfig already ships templ in filetypes + includeLanguages,
+        -- and falls back to .git as root for config-less Tailwind v4.
+        tailwindcss = {},
       },
     },
   },
