@@ -65,8 +65,31 @@ if vim.g.neovide then
   vim.g.neovide_floating_blur_amount_x = 2.0
   vim.g.neovide_floating_blur_amount_y = 2.0
   -- vim.g.neovide_transparency = 0.95 -- uncomment for a translucent window
+
+  -- Name the window after the working directory it was launched in.
+  -- Neovide uses Neovim's window title, so titlestring drives the OS window name.
+  vim.o.title = true
+  vim.o.titlestring = "%{fnamemodify(getcwd(), ':t')}"
 end
 
+if vim.fn.has("mac") == 0 and not vim.env.DISPLAY and not vim.env.WAYLAND_DISPLAY then
+  local osc52 = require("vim.ui.clipboard.osc52")
+  local function paste()
+    return { vim.fn.getreg("", 1, true), vim.fn.getregtype("") }
+  end
+
+  vim.g.clipboard = {
+    name = "OSC 52",
+    copy = {
+      ["+"] = osc52.copy("+"),
+      ["*"] = osc52.copy("*"),
+    },
+    paste = {
+      ["+"] = paste,
+      ["*"] = paste,
+    },
+  }
+end
 --
 -- opt.autowrite = true -- Enable auto write
 -- -- only set clipboard if not in ssh, to make sure the OSC 52

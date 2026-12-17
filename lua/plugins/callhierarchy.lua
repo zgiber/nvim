@@ -34,5 +34,23 @@ return {
     -- defaults, as well as each extension).
     require("telescope").setup(opts)
     require("telescope").load_extension("hierarchy")
+
+    local Node = require("telescope-hierarchy.tree.node")
+    local state = require("telescope-hierarchy.state")
+    local orig_search = Node.search
+
+    Node.search = function(self, callback)
+      return orig_search(self, function(node, pending)
+        if not pending and not state.direction():is_incoming() then
+          table.sort(node.children, function(a, b)
+            if a.lnum ~= b.lnum then
+              return a.lnum < b.lnum
+            end
+            return a.col < b.col
+          end)
+        end
+        return callback(node, pending)
+      end)
+    end
   end,
 }
